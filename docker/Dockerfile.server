@@ -1,0 +1,26 @@
+# ── Build stage ──────────────────────────────────────────────────────────────
+FROM eclipse-temurin:17-jdk-alpine AS build
+WORKDIR /build
+
+# Copy entire project
+COPY . .
+
+# Build the server JAR (skip tests in Docker build — run them in CI)
+RUN ./mvnw clean package -DskipTests -pl RealEstateServer28054 -am \
+    || mvn clean package -DskipTests -pl RealEstateServer28054 -am
+
+# ── Runtime stage ────────────────────────────────────────────────────────────
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+
+# Copy built JAR from build stage
+COPY --from=build /build/RealEstateServer28054/target/RealEstateServer28054-1.0.jar server.jar
+
+# RMI port
+EXPOSE 4500
+
+# JVM options: set RMI hostname to allow client connections from host machine
+ENTRYPOINT ["java", \
+  "-Djava.rmi.server.hostname=localhost", \
+  "-Dfile.encoding=UTF-8", \
+  "-jar", "server.jar"]

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+  <session-factory>
+    <!-- Connection -->
+    <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+    <property name="hibernate.connection.url">
+        jdbc:mysql://localhost:3306/real_estate_valuation_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
+    </property>
+    <property name="hibernate.connection.username">remvats_user</property>
+    <property name="hibernate.connection.password">remvats_pass</property>
+
+    <!-- Dialect -->
+    <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+    <!-- DDL: auto-creates and updates tables -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+
+    <!-- Logging (set to false for production) -->
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">false</property>
+
+    <!-- Connection pool (built-in) -->
+    <property name="hibernate.connection.pool_size">10</property>
+
+    <!-- Entity mappings -->
+    <mapping class="rw.ac.auca.realestate.entity.Property"/>
+    <mapping class="rw.ac.auca.realestate.entity.Valuation"/>
+    <mapping class="rw.ac.auca.realestate.entity.Agent"/>
+    <mapping class="rw.ac.auca.realestate.entity.User"/>
+    <mapping class="rw.ac.auca.realestate.entity.MarketTrend"/>
+  </session-factory>
+</hibernate-configuration>

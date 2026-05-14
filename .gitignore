@@ -1,0 +1,86 @@
+############################
+# Maven / Build
+############################
+target/
+*/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+############################
+# Compiled Java
+############################
+*.class
+
+############################
+# Packaged Artifacts (optional)
+############################
+# Uncomment if you NEVER commit built jars
+# *.jar
+# *.war
+# *.ear
+
+############################
+# IDEs
+############################
+# IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+.factorypath
+
+# VS Code
+.vscode/
+
+############################
+# OS Files
+############################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+############################
+# Logs & Temp
+############################
+*.log
+logs/
+tmp/
+temp/
+
+############################
+# Environment Files
+############################
+.env
+.env.local
+config.local.properties
+
+############################
+# Local Databases
+############################
+*.db
+*.sqlite
+
+############################
+# Docker Local Volumes
+############################
+docker/volumes/
+
+############################
+# Archive / Backup Files
+############################
+*.zip
+*.tar
+*.gz
+*.bak

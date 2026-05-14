@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+
+  # ── MySQL Database ────────────────────────────────────────────────────────
+  database:
+    image: mysql:8.0
+    container_name: remvats-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: real_estate_valuation_db
+      MYSQL_USER: remvats_user
+      MYSQL_PASSWORD: remvats_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Apache ActiveMQ 5.18 ──────────────────────────────────────────────────
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    container_name: remvats-activemq
+    restart: unless-stopped
+    ports:
+      - "61616:61616"     # JMS/RMI transport
+      - "8161:8161"       # Admin web console
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8161 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── REMVATS Server ────────────────────────────────────────────────────────
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    container_name: remvats-server
+    restart: unless-stopped
+    ports:
+      - "4500:4500"       # RMI registry
+    depends_on:
+      database:
+        condition: service_healthy
+      activemq:
+        condition: service_healthy
+    environment:
+      DB_HOST: database
+      DB_PORT: 3306
+      DB_NAME: real_estate_valuation_db
+      DB_USER: remvats_user
+      DB_PASS: remvats_pass
+      ACTIVEMQ_HOST: activemq
+      ACTIVEMQ_PORT: 61616
+      RMI_HOST: localhost    # Set to 'localhost' if running client on the same machine
+    volumes:
+      - server_logs:/app/logs
+
+volumes:
+  server_logs:
